@@ -1,0 +1,29 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# ============================================================
+# 运行配置 runtime.yaml —— 本地运行、agent 命令、服务端口、定时任务
+# ============================================================
+workspace: .
+server_host: 127.0.0.1
+server_port: 4318
+output_language: zh
+
+# 可选：让定时任务调用 Claude Code / Codex CLI 完成调研。
+# 占位符：
+#   {date}   YYYY-MM-DD
+#   {root}   当前工作台根目录
+#   {prompt} scripts/run_daily.py 生成的 research_prompt.md
+#
+# 示例（按本机实际 CLI 调整，默认留空，不自动调用任何外部 agent）：
+# agent_command: claude -p "$(cat {prompt})"
+# agent_command: codex exec "$(cat {prompt})"
+agent_command:
+
+schedule_time: "09:30"
+schedule_push: true
+provider_default: public-web
+
+# X 浏览器安全边界：定时任务不得脚本化访问 X 网站；只有用户明确发起的
+# 交互式运行，才允许少量、只读地打开最终候选做作者/日期/正文核验。
+x_browser_mode: interactive_spot_check_only
+x_scheduled_browser_automation: false
+x_stop_on_challenge: true

@@ -1,0 +1,304 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# ============================================================
+# 研究雷达 research_radar.yaml
+# 目的：补上「容易漏掉的高价值研究员长文 / 实验室研究页 / 国产模型论文」
+# ============================================================
+
+meta:
+  version: 4
+  updated: 2026-07-21
+  owner_note: >
+    这不是普通信源清单，而是每日调研前必须先扫的高优先级雷达。
+    它用于发现没有进入官方新闻稿、但在 X Article、研究员博客、
+    alignment/research 子站、Hugging Face model card、GitHub tech report 中
+    正在被核心圈讨论的内容。
+
+priority_policy:
+  hard_priority_order:
+    - domestic_lab_model_release
+    - domestic_lab_product_ops
+    - domestic_lab_research
+    - researcher_longform_recent
+    - lab_research_official
+    - chinese_frontier_lab_release
+    - paper_with_social_discussion
+    - open_source_finance_quant_agent
+  date_windows:
+    researcher_longform_recent_days: 10
+    lab_research_recent_days: 21
+    chinese_lab_recent_days: 30
+    paper_recent_days: 21
+    oss_recent_days: 21
+  daily_quotas:
+    min_researcher_longform_or_lab_research: 2
+    min_chinese_frontier_lab_checks: 8
+    min_domestic_model_release_candidates: 2
+    min_domestic_product_ops_candidates: 2
+    min_domestic_research_candidates: 2
+    min_finance_quant_oss_candidates: 6
+    min_finance_quant_oss_selected: 2
+  source_weight:
+    official_research_page: 1.0
+    official_model_card_or_github: 0.95
+    researcher_x_article: 0.92
+    researcher_blog_or_newsletter: 0.9
+    x_status_with_discussion: 0.82
+    reputable_media_summary: 0.65
+  fail_rule: >
+    国内核心厂商必须每日全部轮询，并把模型发布、产品/运营动作、论文/技术研究分成三条独立记录。
+    任一轨道没有入选时，必须记录实际查询、候选数和淘汰原因；不允许用
+    「已扫描」或维护一个索引页来代替证据。
+
+domestic_lab_scan_policy:
+  core_daily:
+    - Qwen / 通义千问
+    - DeepSeek / 深度求索
+    - Moonshot AI / Kimi
+    - Z.ai / 智谱 GLM
+    - ByteDance Seed / 豆包
+    - Tencent Hunyuan / 腾讯混元
+    - Baidu ERNIE / 文心
+    - MiniMax
+  extended_rotation:
+    - StepFun / 阶跃星辰
+    - Huawei Pangu / 华为盘古
+    - InternLM / 书生浦语
+    - Meituan LongCat / 美团龙猫
+    - Xiaomi MiMo / 小米
+    - InclusionAI / 蚂蚁百灵
+  activity_tracks:
+    model_release:
+      sources: [official_blog, official_x, huggingface_model_card, github_release]
+      watch_for: [new model, preview, open weights, benchmark, API availability, context length]
+    product_ops:
+      sources: [product_docs, pricing_page, subscription_page, changelog, official_x]
+      watch_for: [quota, credits, pricing, subscription, capacity, rollout, plan, IDE, app, API]
+    research:
+      sources: [research_page, paper, technical_report, model_card, official_github]
+      watch_for: [paper, report, architecture, training, post-training, inference, evaluation]
+  selection_rule: >
+    每个厂商先分轨扫描，再按当天信号强度选入。模型预告只能写已确认的预览入口和官宣；
+    尚未公开的权重不能写成已发布。产品套餐、限额、容量和开发者工具要与模型能力分开记录；
+    论文和技术报告优先使用可定位到具体页面的一手来源。
+
+longform_detail_policy:
+  applies_to:
+    - x_article
+    - official_research
+    - technical_report
+    - model_card
+    - long_blog
+  min_detail_chars_zh: 650
+  target_detail_chars_zh: 900
+  max_detail_chars_zh: 1400
+  required_sections:
+    - 背景：这篇文章/论文在回答什么问题
+    - 核心观点：作者真正想表达的 3-5 点
+    - 方法/机制：如果有技术或工作流，讲清大致逻辑
+    - 案例：给一个产品经理也能理解的例子
+    - 价值：对 AI 产品、Agent 工程、评测或行业判断的启发
+    - 边界：哪些结论还不能过度外推
+  dashboard_rule: >
+    对长文不要只写摘要。summary 负责 2-3 句小白版，
+    detail 负责让用户不跳原文也能了解七七八八。
+    如果原文很长，优先提炼结构、论证链和可复用方法，而不是逐段复述。
+
+researcher_longform_watchlist:
+  # Frontier AI / AGI / science
+  - handle: "@demishassabis"
+    name: "Demis Hassabis"
+    org: "Google DeepMind / Isomorphic Labs"
+    focus: ["AGI timeline", "frontier AI", "AI for science", "governance"]
+    urls:
+      - "https://x.com/demishassabis"
+      - "https://demishassabis.substack.com/"
+    why: 其个人 X Article / 长文会直接影响 AGI 时间线、前沿模型治理和 AI for Science 讨论，必须按文章标题与具体 status 发现，不能只扫 DeepMind 官网索引
+
+  # Anthropic / Claude Code / Agent 工程
+  - handle: "@trq212"
+    name: "Thariq Shihipar"
+    org: "Anthropic / Claude Code"
+    focus: ["Claude Code", "agent workflow", "HTML as artifact", "work loops"]
+    urls:
+      - "https://x.com/trq212"
+      - "https://x.com/trq212/article/2073100352921215386"
+    why: 用户点名；Anthropic 研究员/工程师长文经常比官方新闻更早暴露实践范式
+  - handle: "@bcherny"
+    name: "Boris Cherny"
+    org: "Anthropic / Claude Code"
+    focus: ["Claude Code", "loop engineering", "agent harness"]
+    urls: ["https://x.com/bcherny"]
+  - handle: "@alexalbert__"
+    name: "Alex Albert"
+    org: "Anthropic"
+    focus: ["Claude", "developer platform", "agent product"]
+    urls: ["https://x.com/alexalbert__"]
+
+  # OpenAI / alignment / research
+  - handle: "@OpenAI"
+    name: "OpenAI"
+    org: "OpenAI"
+    focus: ["research", "alignment", "agent", "system card"]
+    urls:
+      - "https://openai.com/research/"
+      - "https://alignment.openai.com/"
+      - "https://x.com/OpenAI"
+    why: OpenAI 研究常在 openai.com 与 alignment.openai.com 分散发布，不能只看 blog 首页
+  - handle: "@sama"
+    name: "Sam Altman"
+    org: "OpenAI"
+    focus: ["strategy", "product", "frontier model"]
+    urls: ["https://x.com/sama"]
+  - handle: "@gdb"
+    name: "Greg Brockman"
+    org: "OpenAI"
+    focus: ["engineering", "infrastructure", "agent"]
+    urls: ["https://x.com/gdb"]
+  - handle: "@merettm"
+    name: "Jakub Pachocki"
+    org: "OpenAI"
+    focus: ["research leadership", "reasoning", "frontier models"]
+    urls: ["https://x.com/merettm"]
+
+lab_research_watchlist:
+  - name: "Anthropic Research"
+    priority: high
+    urls:
+      - "https://www.anthropic.com/research"
+      - "https://www.anthropic.com/news"
+    watch_terms: ["interpretability", "alignment", "agent", "Claude Code", "science", "workspace", "misalignment"]
+  - name: "OpenAI Research / Alignment"
+    priority: high
+    urls:
+      - "https://openai.com/research/"
+      - "https://alignment.openai.com/"
+      - "https://openai.com/index/"
+    watch_terms: ["alignment", "reinforcement learning", "agent", "beneficial", "system card", "research"]
+  - name: "Google DeepMind Research"
+    priority: high
+    urls:
+      - "https://deepmind.google/discover/blog"
+      - "https://deepmind.google/research/"
+      - "https://x.com/demishassabis"
+      - "https://demishassabis.substack.com/"
+    watch_terms: ["world model", "robotics", "science", "agent", "Alpha", "Gemini", "AGI", "frontier AI", "standards body"]
+
+chinese_frontier_lab_watchlist:
+  - name: "DeepSeek"
+    aliases: ["deepseek-ai", "深度求索"]
+    priority: high
+    urls:
+      - "https://api-docs.deepseek.com/news"
+      - "https://huggingface.co/deepseek-ai"
+      - "https://github.com/deepseek-ai"
+    watch_terms: ["DeepSeek", "V4", "V3", "R1", "reasoning", "sparse attention", "Engram"]
+  - name: "Moonshot AI / Kimi"
+    aliases: ["Kimi", "月之暗面", "moonshotai"]
+    priority: high
+    urls:
+      - "https://moonshotai.github.io/"
+      - "https://moonshotai.github.io/Kimi-K2/"
+      - "https://moonshotai.github.io/Kimi-Researcher/"
+      - "https://huggingface.co/moonshotai"
+      - "https://github.com/moonshotai/kimi-k2"
+    watch_terms: ["Kimi", "K2", "K3", "Kimi-Researcher", "agentic", "coding", "thinking", "Moonshot", "open weights", "subscription", "capacity", "额度"]
+  - name: "Z.ai / 智谱"
+    aliases: ["Z.ai", "Zhipu", "智谱", "GLM"]
+    priority: high
+    urls:
+      - "https://z.ai/blog"
+      - "https://z.ai/blog/glm-5.2"
+      - "https://github.com/zai-org/GLM-5"
+      - "https://huggingface.co/zai-org"
+    watch_terms: ["GLM", "GLM-5.2", "long-horizon", "agentic engineering", "vibe coding"]
+  - name: "Qwen / 通义千问"
+    aliases: ["Qwen", "通义千问", "Alibaba"]
+    priority: high
+    urls:
+      - "https://qwenlm.github.io/blog"
+      - "https://x.com/Alibaba_Qwen"
+      - "https://qwenlm.github.io/qwen-code-docs/en/blog/updates/"
+      - "https://docs.qwencloud.com/token-plan/overview"
+      - "https://huggingface.co/Qwen"
+      - "https://github.com/QwenLM"
+    watch_terms: ["Qwen3.8", "Token Plan", "Qoder", "QoderWork", "open weights", "Qwen", "Agent", "World", "Coder", "VL", "long context"]
+  - name: "ByteDance Seed / 豆包"
+    aliases: ["Seed", "ByteDance", "字节跳动", "豆包"]
+    priority: high
+    urls:
+      - "https://seed.bytedance.com/research"
+      - "https://seed.bytedance.com/en/seed2"
+    watch_terms: ["Seed", "Doubao", "foundation model", "multimodal", "agent", "paper", "technical report"]
+  - name: "Tencent Hunyuan / 腾讯混元"
+    aliases: ["Hunyuan", "Tencent", "混元"]
+    priority: high
+    urls:
+      - "https://github.com/Tencent-Hunyuan"
+      - "https://huggingface.co/tencent"
+    watch_terms: ["Hunyuan", "Turbo", "Vision", "Video", "3D", "open source", "paper"]
+  - name: "Baidu ERNIE / 文心"
+    aliases: ["ERNIE", "Baidu", "百度", "文心"]
+    priority: high
+    urls:
+      - "https://ernie.baidu.com/blog"
+    watch_terms: ["ERNIE 5", "ERNIE 5.1", "Wenxin", "PaddlePaddle", "agent", "paper", "API"]
+  - name: "MiniMax"
+    aliases: ["MiniMax", "MiniMaxAI"]
+    priority: high
+    urls:
+      - "https://www.minimaxi.com/"
+      - "https://github.com/minimax-ai"
+    watch_terms: ["MiniMax", "M2", "Hailuo", "Speech", "Video", "Agent", "open source", "paper"]
+  - name: "StepFun / 阶跃星辰"
+    aliases: ["StepFun", "Step", "阶跃星辰"]
+    priority: medium
+    urls: ["https://www.stepfun.com/research"]
+    watch_terms: ["Step", "multimodal", "reasoning", "paper", "model"]
+  - name: "Huawei Pangu / 华为盘古"
+    aliases: ["Pangu", "Huawei", "华为盘古"]
+    priority: medium
+    urls: ["https://support.huaweicloud.com/productdesc-pangulm/"]
+    watch_terms: ["Pangu", "industry model", "agent", "research", "model update"]
+  - name: "InternLM / 书生浦语"
+    aliases: ["InternLM", "书生浦语"]
+    priority: medium
+    urls: ["https://github.com/InternLM"]
+    watch_terms: ["InternLM", "tool use", "agent", "open source", "technical report"]
+  - name: "Meituan LongCat / 美团龙猫"
+    aliases: ["LongCat", "Meituan", "龙猫"]
+    priority: medium
+    urls: ["https://github.com/meituan-longcat"]
+    watch_terms: ["LongCat", "agent", "open source", "paper", "model"]
+  - name: "Xiaomi MiMo / 小米"
+    aliases: ["MiMo", "Xiaomi", "小米"]
+    priority: medium
+    urls: ["https://github.com/XiaomiMiMo"]
+    watch_terms: ["MiMo", "reasoning", "coding", "agent", "open source", "paper"]
+  - name: "InclusionAI / 蚂蚁百灵"
+    aliases: ["InclusionAI", "Ling", "蚂蚁百灵"]
+    priority: medium
+    urls: ["https://github.com/inclusionAI"]
+    watch_terms: ["Ling", "agent", "multimodal", "open source", "paper", "model"]
+
+open_source_finance_quant_watchlist:
+  search_queries:
+    - "site:x.com open source AI trading agent GitHub"
+    - "site:x.com quant agent GitHub LLM trading"
+    - "site:x.com financial agent framework GitHub"
+    - "site:x.com AI stock research agent GitHub"
+    - "site:x.com DeFAI agent GitHub trading"
+    - "site:github.com AI trading agent LLM quant"
+    - "site:github.com financial agent LLM stock research"
+  seed_projects:
+    - "TradingAgents"
+    - "Vibe-Trading"
+    - "UZI-Skill"
+    - "QuantDinger"
+    - "daily_stock_analysis"
+    - "QuantMind / LLMQuant"
+  selection_rule: >
+    开源项目不只看 GitHub stars。金融/量化 Agent 需要同时看：
+    1) X 是否有真实讨论；2) 是否能实际跑数据/回测/推送；
+    3) 是否有金融数据源或 broker/exchange 接口；
+    4) 是否有 agent 架构/skill/工作流沉淀；
+    5) 是否仍在活跃维护。星少但机制新、讨论早期升温的项目要标「潜力新星」。
